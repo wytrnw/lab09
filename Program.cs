@@ -79,8 +79,10 @@ Console.WriteLine();
 Console.WriteLine("Шаг 4. Счётчик пропущенных билетов.");
 int skipped2 = 0;
 
-for (int ticket2 = 1; ticket2 <= 30; ticket2++) {
-    if (ticket2 == 1 || ticket2 == 2 || ticket2 == 3) {
+for (int ticket2 = 1; ticket2 <= 30; ticket2++)
+{
+    if (ticket2 == 1 || ticket2 == 2 || ticket2 == 3)
+    {
         skipped2++;
         continue;
     }
@@ -88,3 +90,78 @@ for (int ticket2 = 1; ticket2 <= 30; ticket2++) {
     Console.WriteLine($"Первый доступный билет: {ticket2}, пропущено билетов: {skipped2}");
     break;
 }
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 5. Исходный код.");
+for (; ; )
+{
+    Console.Write("Введите код группы (для выхода — «выход»): ");
+    string groupCode = Console.ReadLine();
+
+    if (groupCode == "выход")
+    {
+        break;
+    }
+
+    Console.WriteLine($"Записан код группы: {groupCode}");
+}
+
+Console.WriteLine("Работа с журналом завершена");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача А.");
+int N = 15;
+
+for (int i1 = 1; i1 <= N; i1 += 2) {
+    Console.WriteLine(i1);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача Б.");
+for (int i2 = 100; i2 >= 0; i2 -= 10) {
+    Console.WriteLine(i2);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Индивидуальный вариант.");
+Console.Write("Введите свою фамилию: "); 
+string surname = Console.ReadLine()!.Trim(); 
+if (string.IsNullOrEmpty(surname)) { 
+Console.WriteLine("Фамилия не введена. Завершение работы."); 
+return; 
+} 
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear); 
+var assigned = Enumerable.Range(1, 10) 
+.OrderBy(_ => rnd.Next()) 
+.Take(2) 
+.OrderBy(x => x) 
+.ToList();
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}"); 
+
+
+Console.WriteLine();
+Console.WriteLine("Вариант 3.");
+Console.Write("Введите N: ");
+int n = int.Parse(Console.ReadLine());
+
+for (int i = 1; i <= n; i++)
+{
+    Console.WriteLine($"{i} → {i * i * i}");
+}
+    
+Console.WriteLine();
+Console.WriteLine("Вариант 10.");
+for (int i = 1; i <= 5; i++)
+for (int j = 1; j <= 5; j++)
+if (i + j == 6)
+    {
+        Console.WriteLine($"({i}, {j})");
+        break;
+    }
